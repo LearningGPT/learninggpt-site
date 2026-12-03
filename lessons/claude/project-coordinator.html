@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Claude Project coordinator, explained: hand Claude a whole project and let it run in parallel — LearningGPT</title>
+<meta name="description" content="Claude Projects now have a coordinator: you give it a goal, it splits the work into parallel threads, tracks them and assembles the result. What it is, who has it (Pro, Max, Team and Enterprise, in beta), how to turn it on, what it costs in usage, and three business workflows to try. Free lesson." />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#d97757" />
+<link rel="canonical" href="https://learninggpt.ai/lessons/claude/project-coordinator" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif&display=swap" rel="stylesheet">
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://learninggpt.ai/lessons/claude/project-coordinator" />
+<meta property="og:title" content="Claude Project coordinator, explained — LearningGPT" />
+<meta property="og:description" content="Give Claude a goal, and the Project coordinator splits it into parallel threads, tracks them and assembles the result. What it is, who has it, and how to use it well." />
+<meta property="og:image" content="https://learninggpt.ai/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+:root { --bg:#0a0a1a; --bg-soft:#14142b; --surface:#1a1a3a; --line:rgba(255,255,255,0.08); --line-strong:rgba(255,255,255,0.14); --text:#f5f5fa; --text-dim:#a8a8c0; --text-mute:#6b6b85; --brand:#7c5cff; --brand-2:#5b8def; --accent:#44e0a4; --warn:#ffb547; --danger:#ff6b8a; --radius-lg:20px; --container:820px; --track:#d97757; }
+*{box-sizing:border-box;} html,body{margin:0;padding:0;}
+body{font-family:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:var(--brand-2);text-decoration:none;} a:hover{color:var(--text);}
+.bg-orb{position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(120px);opacity:0.3;}
+.bg-orb.one{width:500px;height:500px;top:-100px;left:-120px;background:#d97757;}
+.bg-orb.two{width:600px;height:600px;top:50%;right:-200px;background:#7c5cff;opacity:0.25;}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+nav.top{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);background:rgba(10,10,26,0.85);border-bottom:1px solid var(--line);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1180px;margin:0 auto;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--text);}
+.logo-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#7c5cff,#5b8def,#44e0a4);display:grid;place-items:center;font-weight:800;font-size:15px;color:white;box-shadow:0 4px 16px rgba(124,92,255,0.5);}
+.nav-back{font-size:13px;color:var(--text-dim);} .nav-back:hover{color:var(--text);}
+.lesson{padding:50px 0 100px;}
+.lesson-meta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--text-mute);margin-bottom:20px;}
+.lesson-meta .chip{padding:4px 10px;border:1px solid rgba(217,119,87,0.4);border-radius:999px;font-size:11px;color:var(--track);background:rgba(217,119,87,0.1);font-weight:600;text-transform:uppercase;letter-spacing:0.6px;}
+.lesson-meta .chip-free{border-color:rgba(68,224,164,0.4);color:var(--accent);background:rgba(68,224,164,0.1);}
+.lesson-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--text-mute);}
+.lesson h1{font-size:clamp(32px,4.5vw,46px);font-weight:800;line-height:1.15;letter-spacing:-0.02em;margin:0 0 20px;}
+.lesson h1 .grad{background:linear-gradient(135deg,#d97757 0%,#c46343 50%,#7c5cff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.lesson h1 .serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;padding-right:0.12em;}
+.lesson .deck{font-size:19px;color:var(--text-dim);line-height:1.55;margin:0 0 36px;padding-bottom:28px;border-bottom:1px solid var(--line);}
+.lesson h2{font-size:27px;font-weight:700;letter-spacing:-0.01em;margin:50px 0 16px;}
+.lesson h2 .num{display:inline-block;color:var(--track);font-weight:700;margin-right:12px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;vertical-align:middle;}
+.lesson p{font-size:16.5px;color:var(--text);margin:0 0 18px;line-height:1.7;}
+.lesson strong{font-weight:700;color:var(--text);} .lesson em{font-style:italic;}
+.lesson ul,.lesson ol{padding-left:24px;margin:0 0 18px;} .lesson li{margin-bottom:8px;}
+.callout{margin:28px 0;padding:22px 26px;background:linear-gradient(135deg,rgba(217,119,87,0.12),rgba(124,92,255,0.06));border:1px solid rgba(217,119,87,0.25);border-radius:var(--radius-lg);position:relative;}
+.callout .lbl{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--track);margin-bottom:8px;}
+.callout p:last-child{margin-bottom:0;}
+.timeline{margin:24px 0;border-left:2px solid rgba(217,119,87,0.4);padding-left:22px;}
+.timeline .ti{margin-bottom:18px;} .timeline .ti:last-child{margin-bottom:0;}
+.timeline .td{font-size:12px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--track);margin-bottom:4px;}
+.timeline .tt{font-size:15.5px;color:var(--text);line-height:1.6;}
+.gotcha{background:rgba(255,181,71,0.06);border:1px solid rgba(255,181,71,0.2);border-radius:10px;padding:14px 16px;margin:18px 0;font-size:14.5px;}
+.gotcha::before{content:'\26A0  Note: ';color:var(--warn);font-weight:700;}
+.lgpt-faq{margin:48px 0 8px;}
+.lgpt-faq .faq-eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--track);margin-bottom:8px;}
+.lgpt-faq h2{font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 18px;}
+.lgpt-faq details{border:1px solid rgba(255,255,255,.1);border-radius:12px;background:#14142b;margin-bottom:10px;overflow:hidden;}
+.lgpt-faq details[open]{border-color:rgba(217,119,87,.4);}
+.lgpt-faq summary{list-style:none;cursor:pointer;padding:15px 18px;font-size:15.5px;font-weight:600;color:#f5f5fa;display:flex;justify-content:space-between;align-items:center;gap:14px;}
+.lgpt-faq summary::-webkit-details-marker{display:none;}
+.lgpt-faq summary .chev{flex-shrink:0;width:18px;height:18px;border-right:2px solid #d97757;border-bottom:2px solid #d97757;transform:rotate(45deg);transition:transform .2s;margin-top:-4px;}
+.lgpt-faq details[open] summary .chev{transform:rotate(-135deg);margin-top:4px;}
+.lgpt-faq .faq-a{padding:0 18px 16px;font-size:14.5px;line-height:1.7;color:#c7c7d6;}
+.lgpt-faq .faq-a strong{color:#f5f5fa;font-weight:600;} .lgpt-faq .faq-a a{color:#d97757;font-weight:600;}
+footer{border-top:1px solid var(--line);padding:30px 0;}
+.footer-inner{max-width:var(--container);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-mute);}
+@media (max-width:600px){.footer-inner{flex-direction:column;gap:12px;text-align:center;}}
+.chip-pro { border-color: rgba(124,92,255,0.45); color: #b9a6ff; background: rgba(124,92,255,0.12); }
+.chip-pro-plus { border-color: rgba(255,181,71,0.4); color: var(--warn); background: rgba(255,181,71,0.1); }
+.steps{counter-reset:st;margin:20px 0;} .steps .step{position:relative;padding:14px 0 14px 54px;border-bottom:1px solid var(--line);} .steps .step::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(217,119,87,0.15);border:1px solid rgba(217,119,87,0.4);color:var(--track);font-weight:700;display:grid;place-items:center;font-size:14px;}
+.checklist{margin:24px 0;padding:22px 26px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-lg);} .checklist h3{margin:0 0 10px;font-size:16px;} .checklist ul{margin:0;padding-left:22px;}
+.next-up{margin-top:56px;padding:24px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--bg-soft);} .next-up .lbl{font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-mute);margin-bottom:8px;} .next-up h3{margin:0 0 6px;font-size:19px;} .next-up p{margin:0;color:var(--text-dim);font-size:15px;}
+.footer-inner{max-width:1180px;margin:0 auto;padding:26px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--text-mute);border-top:1px solid var(--line);}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Claude Project coordinator?","acceptedAnswer":{"@type":"Answer","text":"It is the redesigned version of Claude Projects. A project becomes one ongoing conversation in which Claude acts as a coordinator: you give it a goal, it breaks the work into threads that run in parallel, keeps track of them, reviews what they report back, and assembles the result. Each thread is a full Claude session running in the cloud."}},{"@type":"Question","name":"Who can use Project coordinator?","acceptedAnswer":{"@type":"Answer","text":"It started in beta on September 17, 2026 for select Pro and Max subscribers using cloud sessions in Claude Code, and has since been opened to Team and Enterprise organizations in beta. On Team and Enterprise an admin turns it on in Organization settings > Projects. Organizations with zero data retention for Claude Code are not eligible."}},{"@type":"Question","name":"Does Project coordinator change my existing Claude Projects?","acceptedAnswer":{"@type":"Answer","text":"No. Anthropic says existing projects keep working as they do today. The coordinator applies to new projects you create with it switched on."}},{"@type":"Question","name":"Does Project coordinator use more of my Claude usage?","acceptedAnswer":{"@type":"Answer","text":"Yes, it can. Each thread counts as a full session, so several threads running at once reach usage limits faster. You can see project-specific usage and choose the model and effort level for the coordinator and for the threads."}},{"@type":"Question","name":"Is Project coordinator only for programmers?","acceptedAnswer":{"@type":"Answer","text":"It launched in Claude Code and Anthropic's first examples are engineering tasks, but the Team and Enterprise beta covers research, documents and code. For business users the same pattern works for jobs that split cleanly into independent parts, such as researching a prospect, drafting a proposal and building a pricing sheet at the same time."}}]}</script>
+</head>
+<body>
+<div class="bg-orb one"></div>
+<div class="bg-orb two"></div>
+<nav class="top"><div class="nav-inner">
+  <a href="/" class="logo"><div class="logo-mark">L</div> LearningGPT</a>
+  <a href="/lessons/claude/" class="nav-back">&larr; Claude Mastery</a>
+</div></nav>
+<article class="lesson">
+  <div class="container">
+    <div class="lesson-meta">
+      <span class="chip">Claude Mastery</span>
+      <span class="chip chip-free">Free</span>
+      <span>~8 min read</span>
+      <span class="dot"></span>
+      <span>New &middot; December 2026</span>
+    </div>
+    <h1>Stop chatting with Claude one task at a time. <span class="grad serif">Give it the whole project.</span></h1>
+    <p class="deck">Claude Projects used to be a folder: instructions, files, and a pile of chats. The redesigned version adds a <strong>Project coordinator</strong>. You hand it a goal, it splits the work into threads that run in parallel, checks on them, and brings you the finished result. It is in beta, it can burn through usage, and it rewards a clear brief more than anything else in Claude. Here is how to use it well.</p>
+
+    <h2><span class="num">01</span> What changed</h2>
+    <p>A project is now one long-running conversation where Claude acts as a manager, not a worker:</p>
+    <ul>
+      <li><strong>The coordinator</strong> is the main project chat. You talk to it. It decides what becomes a separate piece of work and keeps track of every piece it started.</li>
+      <li><strong>Threads</strong> do the work. Each one is a full Claude session running in the cloud, so several run at the same time and keep going after you close your laptop.</li>
+      <li><strong>Reports, not noise.</strong> The coordinator sees what each thread reports back, not every step it took, and surfaces status updates and questions to you. You can still open any thread to see the detail.</li>
+    </ul>
+    <p>Anthropic&rsquo;s own summary is that Claude scopes the request, delegates the work, coordinates the parallel threads, reviews the outputs and assembles the finished result.</p>
+
+    <h2><span class="num">02</span> Who has it, and how to turn it on</h2>
+    <div class="timeline">
+      <div class="ti"><div class="td">September 17, 2026</div><div class="tt">Beta opens for select Pro and Max subscribers who use cloud sessions in Claude Code.</div></div>
+      <div class="ti"><div class="td">Late November 2026</div><div class="tt">The beta opens to Team and Enterprise organizations, covering research, documents and code, not just programming.</div></div>
+      <div class="ti"><div class="td">December 2026</div><div class="tt">Admins of eligible organizations can switch it on: <strong>Organization settings &gt; Projects</strong>. It requires &ldquo;Chat and Cowork unified&rdquo; and &ldquo;Cloud sessions.&rdquo;</div></div>
+    </div>
+    <div class="gotcha">Organizations with zero data retention (ZDR) for Claude Code are not eligible. Existing projects are not converted &mdash; the coordinator applies to new projects you create with it switched on.</div>
+
+    <h2><span class="num">03</span> The usage catch</h2>
+    <p>Every thread counts as a full session. Five threads running at once use roughly five sessions&rsquo; worth of your plan, so a project can hit usage limits much faster than a single chat. Two controls help:</p>
+    <ul>
+      <li><strong>Project usage view.</strong> Check what a project has used before you hand it something big.</li>
+      <li><strong>Model and effort per role.</strong> You can pick the model and effort level separately for the coordinator and for the threads. A strong model coordinating cheaper threads is often the sweet spot.</li>
+    </ul>
+
+    <h2><span class="num">04</span> Three business workflows worth trying</h2>
+    <p>The coordinator shines when a job splits into parts that do not depend on each other. Good first projects:</p>
+    <div class="steps">
+      <div class="step"><strong>Proposal sprint.</strong> &ldquo;Prepare a training proposal for [client].&rdquo; Threads: research the client and its industry, draft three pricing options, write the cover email, build a one-page agenda. You review one assembled package instead of four chats.</div>
+      <div class="step"><strong>Event or trade-show prep.</strong> Threads: shortlist events that fit your buyer, draft the booth one-pager, write follow-up email templates, build a lead-tracking sheet.</div>
+      <div class="step"><strong>Policy roll-out.</strong> Threads: draft an AI use policy, a staff FAQ, a short training outline, and a manager briefing &mdash; all from the same source documents in the project.</div>
+    </div>
+    <div class="callout"><span class="lbl">The skill that matters</span><p><strong>Write the brief like you are handing it to a team, not a chatbot.</strong> State the goal, who it is for, the deadline, what &ldquo;done&rdquo; looks like, and anything that must not change. The coordinator is only as good as the goal you give it &mdash; vague goals produce four vague threads.</p></div>
+
+    <h2><span class="num">05</span> When not to use it</h2>
+    <ul>
+      <li><strong>One quick question or one document.</strong> A normal chat is faster and cheaper.</li>
+      <li><strong>Steps that depend on each other.</strong> If part two needs part one&rsquo;s answer, parallel threads add cost without saving time.</li>
+      <li><strong>Anything you cannot review.</strong> Parallel output still needs a human check. More threads means more to read, not less responsibility.</li>
+    </ul>
+
+    <div class="checklist">
+      <h3>The 60-second takeaway</h3>
+      <ul>
+        <li>A project is now a coordinator that runs several Claude threads in parallel and assembles the result.</li>
+        <li>Beta on Pro and Max, and now Team and Enterprise; admins turn it on in Organization settings &gt; Projects.</li>
+        <li>Parallel threads use usage faster &mdash; check project usage and pick models per role.</li>
+        <li>Use it for work that splits into independent parts; write a real brief.</li>
+      </ul>
+    </div>
+
+    <section class="lgpt-faq">
+      <div class="faq-eyebrow">Questions people ask</div>
+      <h2>Project coordinator, answered</h2>
+      <details><summary>What is the Claude Project coordinator?<span class="chev"></span></summary><div class="faq-a">The redesigned version of Claude Projects. A project becomes one ongoing conversation where Claude acts as a <strong>coordinator</strong>: it breaks your goal into threads that run in parallel, tracks them, reviews what they report and assembles the result. Each thread is a full Claude session running in the cloud.</div></details>
+      <details><summary>Who can use it?<span class="chev"></span></summary><div class="faq-a">It began in beta on September 17, 2026 for select Pro and Max subscribers using cloud sessions in Claude Code, and is now in beta for Team and Enterprise. An admin turns it on in <strong>Organization settings &gt; Projects</strong>. Organizations with zero data retention for Claude Code are not eligible.</div></details>
+      <details><summary>Will it change my existing projects?<span class="chev"></span></summary><div class="faq-a">No. Existing projects keep working as they do today. The coordinator applies to new projects.</div></details>
+      <details><summary>Does it use more of my plan?<span class="chev"></span></summary><div class="faq-a">It can. Each thread counts as a full session, so parallel work reaches limits faster. Use the project usage view, and choose the model and effort level for the coordinator and threads separately.</div></details>
+      <details><summary>Is it only for programmers?<span class="chev"></span></summary><div class="faq-a">It launched in Claude Code, but the Team and Enterprise beta covers research, documents and code. Any job that splits into independent parts &mdash; a proposal, an event plan, a policy roll-out &mdash; is a good fit. Rolling it out to a team? Our <a href="/advisory">advisory</a> can help you set the rules first.</div></details>
+    </section>
+
+    <div class="next-up">
+      <div class="lbl">Up next in Claude Mastery</div>
+      <h3>Rolling Claude out to a team</h3>
+      <p>Plans, seats, a one-page policy and the admin switches that matter this month. <a href="/lessons/claude/claude-team-rollout">Read the lesson &rarr;</a></p>
+    </div>
+  </div>
+</article>
+<footer><div class="footer-inner">
+  <div>&copy; 2026 Allen Ventures LLC &middot; Independent. Not affiliated with Anthropic. Product details as of December 2026 &mdash; AI tools change fast; we update when they do.</div>
+  <a href="/lessons/claude/" style="color:var(--text-dim);">&larr; All Claude lessons</a>
+</div></footer>
+<script src="/gate.js"></script>
+</body>
+</html>

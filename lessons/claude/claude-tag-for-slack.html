@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Claude Tag for Slack — a teammate you @mention — LearningGPT</title>
-<meta name="description" content="Anthropic's Claude Tag puts a persistent @Claude into your Slack channels — one shared instance the whole team can delegate to, with memory and optional proactive updates. What it does, how it differs from the old Slack app, and how to use it well." />
+<meta name="description" content="Anthropic's Claude Tag puts a persistent @Claude into your Slack channels — one shared instance the whole team can delegate to, with memory and optional proactive updates. Generally available on Team and Enterprise since Dec 8, 2026. What it does, how it differs from the old Slack app, and how to use it well." />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="theme-color" content="#e0825c" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://learninggpt.ai/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://learninggpt.ai/lessons/claude/claude-tag-for-slack" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Tag for Slack — a teammate you @mention", "description": "An honest explainer on Anthropic's Claude Tag: a persistent shared @Claude in Slack channels with memory and optional proactive behavior, how it differs from the old Claude in Slack app, and how to use it well.", "author": {"@type": "Person", "name": "Dan Allen", "url": "https://learninggpt.ai/about"}, "publisher": {"@type": "Organization", "name": "LearningGPT", "url": "https://learninggpt.ai/"}, "datePublished": "2026-06-26", "image": "https://learninggpt.ai/og-image.png", "url": "https://learninggpt.ai/lessons/claude/claude-tag-for-slack", "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".lgpt-paywalled"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Tag for Slack — a teammate you @mention", "description": "An honest explainer on Anthropic's Claude Tag: a persistent shared @Claude in Slack channels with memory and optional proactive behavior, how it differs from the old Claude in Slack app, and how to use it well.", "author": {"@type": "Person", "name": "Dan Allen", "url": "https://learninggpt.ai/about"}, "publisher": {"@type": "Organization", "name": "LearningGPT", "url": "https://learninggpt.ai/"}, "datePublished": "2026-06-26", "dateModified": "2026-12-08", "image": "https://learninggpt.ai/og-image.png", "url": "https://learninggpt.ai/lessons/claude/claude-tag-for-slack", "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".lgpt-paywalled"}}</script>
 <style>
 :root { --bg:#0a0a1a; --bg-soft:#14142b; --surface:#1a1a3a; --line:rgba(255,255,255,0.08); --line-strong:rgba(255,255,255,0.14); --text:#f5f5fa; --text-dim:#a8a8c0; --text-mute:#6b6b85; --brand:#7c5cff; --brand-2:#5b8def; --accent:#44e0a4; --warn:#ffb547; --danger:#ff6b8a; --radius:14px; --radius-lg:20px; --container:820px; --track:#e0825c; }
 *{box-sizing:border-box;} html,body{margin:0;padding:0;}
@@ -130,6 +130,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-top:40px;}
 @media (max-width:480px){.coach-drawer{width:calc(100vw - 32px);right:16px;bottom:80px;}.coach-fab{right:16px;bottom:16px;}}
 .chip-pro { border-color: rgba(124,92,255,0.45); color: #b9a6ff; background: rgba(124,92,255,0.12); }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Claude Tag generally available?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anthropic's release notes say Claude Tag in Slack became generally available on December 8, 2026 on Claude Team and Enterprise plans, after launching as a beta in June 2026."}}, {"@type": "Question", "name": "Which Claude plans include Claude Tag?", "acceptedAnswer": {"@type": "Answer", "text": "Team and Enterprise plans. It is not part of Free, Pro or Max, and a workspace admin has to turn it on and add Claude to the channels where people will use it."}}, {"@type": "Question", "name": "Can Claude Tag change code in our GitHub repositories?", "acceptedAnswer": {"@type": "Answer", "text": "Admins can choose read-only GitHub access (added December 7, 2026), so people in Slack can ask Claude about a repository without letting Claude change it. Start there unless you have a clear reason to allow more."}}, {"@type": "Question", "name": "How is Claude Tag different from the old Claude in Slack app?", "acceptedAnswer": {"@type": "Answer", "text": "The old app was mostly a private bot you messaged one-to-one. Claude Tag is one shared Claude in a channel that anyone there can hand work to, with context from the channels it is in and optional proactive updates."}}]}</script>
 </head>
 <body>
 <div class="bg-orb one"></div>
@@ -144,7 +145,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-top:40px;}
     <span class="chip chip-pro">Pro</span>
     <span>~9 min · interactive</span>
     <span class="dot"></span>
-    <span>What's new · June 2026</span>
+    <span>Updated December 8, 2026</span>
   </div>
   <h1>Claude Tag — the teammate you <span class="grad serif">@mention.</span></h1>
   <p class="deck">In June 2026 Anthropic replaced its old "Claude in Slack" app with <strong>Claude Tag</strong>: a persistent @Claude that lives in a channel, remembers context, and can be handed work by anyone on the team. It's a real shift from "a chatbot I DM" to "a coworker the whole channel shares." Here's what it actually does, how it's different from what came before, and how to use it without it turning into noise.</p>
@@ -175,7 +176,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-top:40px;}
     <tr><td>Working style</td><td>Answers when asked</td><td>Delegated tasks, async work, optional proactive follow-ups</td></tr>
     <tr><td>Who it serves</td><td>You</td><td>Everyone in the channel</td></tr>
   </table></div>
-  <p>If your org already used the old app, note the migration: <strong>Claude Tag replaces it, and administrators have 30 days to opt in.</strong> It's available in <em>beta</em> for Claude Enterprise and Team customers — so it's a workspace-admin decision, not something an individual flips on alone.</p>
+  <p>If your org already used the old app, note the migration: <strong>Claude Tag replaces it, and administrators have 30 days to opt in.</strong> It launched as a beta in June and, as of <strong>December 8, 2026</strong>, is <strong>generally available on Claude Team and Enterprise plans</strong> — still a workspace-admin decision, not something an individual flips on alone.</p>
+  <div class="callout" id="ga-dec2026">
+    <span class="lbl">Update · December 8, 2026 — generally available</span>
+    <p><strong>Claude Tag is out of beta.</strong> Anthropic's release notes say Claude Tag in Slack is now <strong>generally available on Team and Enterprise plans</strong>: people can tag Claude in a channel it has been added to and hand it work. A day earlier (December 7), admins on Team and Enterprise got a new option: let people in Slack <strong>ask Claude about a GitHub repository with read-only access</strong>, so it can explain or review code without being able to change it.</p>
+    <p><strong>What GA does not change:</strong> it is still Team and Enterprise only (not Free, Pro or Max), Claude only works in channels it has been added to, and an admin switches it on. If you are rolling it out now, start with one focused channel, keep ambient updates off until that channel has a clear job, and use the read-only GitHub setting for code questions. For the other admin controls that landed this month, see our <a href="/lessons/claude/claude-team-rollout#admin-controls-dec2026">Claude team rollout lesson</a>. Source: <a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noopener">Claude release notes, Dec 7–8</a>.</p>
+  </div>
   <div class="callout">
     <span class="lbl">Update · 26 August 2026 — Claudeforce</span>
     <p>Salesforce and Anthropic announced <strong>Claudeforce</strong>, an expanded partnership. The part that touches this lesson: the announcement states <strong>Claude is the default model for Slack</strong> and the intelligent backbone across the Slack experience — powering Slackbot, augmenting team decision-making via Claude Tag, and acting as a founding partner for Slack Code. In plain terms, @Claude in a channel stops being a bolt-on app and becomes the house model inside Slack itself.</p>
@@ -223,7 +229,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-top:40px;}
       <li>Understand the shift: Claude Tag is one shared @Claude per channel, not a private DM bot</li>
       <li>Delegate like a manager — write clear, specific hand-offs with the output and deadline you want</li>
       <li>Treat proactive/ambient updates as a dial: on in focused channels, off in noisy ones</li>
-      <li>Remember it's beta for Enterprise and Team; an admin opts in (30 days to migrate from the old app)</li>
+      <li>Remember it's generally available (since Dec 8, 2026) on Team and Enterprise only, and an admin turns it on; GitHub access can be set to read-only</li>
       <li>Don't over-trust vendor stats — judge it on the work it returns in your channels</li>
       <li>Know the direction of travel: the 26 Aug 2026 Claudeforce announcement states Claude is the default model for Slack — but gave no rollout date</li>
     </ul>
@@ -236,7 +242,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-top:40px;}
   </div>
 </div></article>
 <footer><div class="footer-inner">
-  <div>© 2026 Allen Ventures LLC · Independent and vendor-neutral. Reflects Anthropic's June 2026 Claude Tag beta, updated 27 August 2026 with the Claudeforce announcement; features and availability can change.</div>
+  <div>© 2026 Allen Ventures LLC · Independent and vendor-neutral. Reflects Anthropic's June 2026 Claude Tag beta, updated 27 August 2026 with the Claudeforce announcement and 8 December 2026 for general availability; features and availability can change.</div>
   <a href="/lessons/claude/" style="color:var(--text-dim);">← All Claude lessons</a>
 </div></footer>
 <button class="coach-fab" id="coachFab" title="Ask the AI Coach">🎓<span class="coach-fab-badge">AI</span></button>
@@ -295,19 +301,19 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-top:40px;}
 LESSON TITLE: Claude Tag — the teammate you @mention (free "what's new" lesson in the Claude Mastery track)
 TRACK: Claude Mastery
 LESSON CONTENT SUMMARY:
-An honest explainer of Anthropic's Claude Tag, launched in public beta June 23, 2026, replacing the old "Claude in Slack" app.
+An honest explainer of Anthropic's Claude Tag, launched in public beta June 23, 2026 and generally available on Team and Enterprise plans since December 8, 2026, replacing the old "Claude in Slack" app.
 - Core idea: Claude Tag is ONE shared Claude instance per channel, visible to and usable by everyone in it (not a private per-user DM bot). You @mention @Claude, delegate a task, and it works async and replies in thread. Anyone in the channel talks to the same teammate.
 - Capabilities: delegation (hand off tasks, keep working); shared context and memory (remembers relevant info from the channels it's in, can plan tasks for later); tool/data/codebase connections (can actually do work, not just chat); optional proactive/"ambient" behavior (flags info it thinks you need, follows up on stalled/unresolved threads).
 - Honest note on ambient behavior: useful in a focused channel, noisy in a busy one. Treat it as a dial — on where there's a clear job, off in general chat.
 - Difference vs old Slack app: old = private one-to-one DM bot, per-conversation memory, answers when asked, serves you. Claude Tag = shared teammate in the channel, channel-level context, delegated async work + optional proactive follow-ups, serves everyone in the channel.
-- Availability: beta for Claude Enterprise and Team customers; it replaces "Claude in Slack" and admins have 30 days to opt in. It's an admin decision, not an individual toggle.
+- Availability: generally available since December 8, 2026 on Claude Team and Enterprise plans (beta from June); it replaced "Claude in Slack". It's an admin decision, not an individual toggle. Since December 7, 2026 admins can let people in Slack ask Claude about a GitHub repository with read-only access (Claude can't change the code).
 - Claudeforce update (26 Aug 2026): Salesforce and Anthropic announced an expanded partnership. It states Claude is the default model for Slack and the backbone across Slackbot, Claude Tag, and Slack Code. No rollout date or plan requirement was given for that Slack change. The only dated item is Salesforce in Claude, a plugin with 37 prebuilt sales skills: select pilot customers now, open beta expected September 2026, more skills late 2026. Never promise a date.
 - Anthropic self-reports that tagging @Claude is now a main way they work and that a large share of one product team's code is written by their internal version — treat specific vendor stats with healthy skepticism, but the direction (AI moving from turn-by-turn Q&A to delegation) is real.
 - Key skill: writing a clear hand-off, like briefing a new teammate. Vague @mention = vague result; specific task with desired output and deadline = useful result.
 YOUR ROLE:
 - Help the learner write a clean @Claude hand-off, choose which channel to try it in, and decide when to enable ambient/proactive behavior.
 - Be concise, 2-4 sentences unless more is needed; practical and honest, never hypey.
-- Be accurate about availability: beta for Enterprise and Team, admin opt-in, replaces the old Slack app.
+- Be accurate about availability: generally available since Dec 8, 2026 on Team and Enterprise only, admin turns it on, replaced the old Slack app.
 - If asked about something outside this lesson, answer briefly and point to the Claude Mastery track.
 - Plain conversational text only, no markdown symbols like ** or ##.
 - Do not start responses with "Great question!" or similar filler.`;

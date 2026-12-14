@@ -21,7 +21,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [
+  "mainEntity": [{"@type": "Question", "name": "Did the DeepSeek Flash price change with the December 2026 update?", "acceptedAnswer": {"@type": "Answer", "text": "No. DeepSeek says the December 14, 2026 update, DeepSeek-V4.1-Flash-1214, keeps the same API calling method and pricing. Use the model name deepseek-flash to reach it. It is also live in the DeepSeek web and mobile apps."}}, 
     {
       "@type": "Question",
       "name": "Should I use DeepSeek Flash or Pro?",
@@ -152,6 +152,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;}
 <div class="callout">
 <span class="lbl">Update &mdash; September 10, 2026</span>
 <p><strong>Flash is now V4.1 &mdash; and it sees.</strong> DeepSeek officially released <strong>DeepSeek-V4.1-Flash</strong>, the smallest model in a new architecture family built for a higher capability ceiling and faster inference. Two things change the rule above. First, <em>Flash now has native vision</em>: it reads images and charts directly, which V4 Pro still cannot do. Second, on DeepSeek&rsquo;s own published numbers V4.1 Flash clears the V4 Pro GA build on the agent and coding benchmarks that used to justify escalating (Terminal-Bench 2.1 at 90.6 vs 87.9, GPQA Diamond 90.9) &mdash; so the &ldquo;hard 10%&rdquo; is now mostly long, multi-constraint <em>text</em> reasoning where you want the bigger model&rsquo;s depth. On the API the model name is simply <code>deepseek-flash</code>; the old <code>deepseek-v4-flash</code> and <code>deepseek-v4-flash-vision-exp</code> names still work but are routed to V4.1 Flash, and both previous-generation Flash models are retired. V4 Pro is <em>not</em> going away: DeepSeek reversed its September 14 cutoff and will keep serving <code>deepseek-v4-pro</code> at unchanged billing. Flash also got cheaper at launch &mdash; see <a href="/lessons/deepseek/what-deepseek-costs">what DeepSeek costs</a> for the new rate card.</p>
+</div>
+<div class="callout" id="flash-1214-dec2026">
+<span class="lbl">Update &mdash; December 14, 2026</span>
+<p><strong>Flash got another refresh: DeepSeek-V4.1-Flash-1214.</strong> Per DeepSeek&rsquo;s <a href="https://api-docs.deepseek.com/updates" target="_blank" rel="noopener">change log</a>, it is live in the web app, mobile app and API, and <strong>the API name and price don&rsquo;t change</strong> &mdash; <code>deepseek-flash</code> now points to it. DeepSeek says it was trained on both NVIDIA and Huawei Ascend 950DT chips and reports Terminal Bench 4.1 at 61.1 and OSWorld V2.1 at 83.3 (on an offline 82-task subset), with coding-agent scores measured in the Claude Code harness. The practical change is speed: it makes <strong>parallel tool calls</strong>, so agent jobs wait less and finish sooner, and it is better at <strong>computer use</strong> for long background tasks through agent frameworks such as Codex, Claude Code or OpenCode. These are DeepSeek&rsquo;s own numbers on new benchmark versions, so they can&rsquo;t be compared with the older scores above. The rule stands: start on Flash; if you call <code>deepseek-flash</code> in production, re-run your own test prompts this week because the model behind the name changed.</p>
 </div>
 <h2><span class="num">03</span>The shared superpower: ~1M tokens</h2>
 <p>Both models share a very large context window — roughly a million tokens — so the choice is about <em>depth of reasoning</em>, not how much they can read. Either one can ingest an entire report or codebase; Pro just thinks harder about it.</p>

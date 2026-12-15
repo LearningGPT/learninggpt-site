@@ -41,7 +41,7 @@
     var LINKS = [
       { href: '/onsite',   label: 'Onsite & remote training', teams: true },
       { href: '/agent-builds', label: 'Agent builds' },
-      { href: '/webinars', label: 'Free webinars' },
+      { href: '/free-tools', label: 'Free tools' },
       { href: '/advisory', label: 'Advisory' },
       { href: '/about',    label: 'About' }
     ];
@@ -160,6 +160,12 @@
         { href: '/copilot-for-work', label: 'Copilot at work' },
         { href: '/trades',           label: 'AI for the trades' },
         { href: '/seniors',          label: 'AI for Seniors' }
+      ]},
+      { title: 'Free tools', accent: '#44e0a4', tint: '#8fdcc4', links: [
+        { href: '/webinars',               label: 'Free webinars' },
+        { href: '/ai-readiness-checklist', label: 'AI readiness checklist' },
+        { href: '/ai-policy-template',     label: 'AI policy template' },
+        { href: '/free-tools',             label: 'All free tools' }
       ]},
       { title: 'Company', accent: '#8fb3f7', tint: '#a8c2f2', links: [
         { href: '/about',        label: 'About' },

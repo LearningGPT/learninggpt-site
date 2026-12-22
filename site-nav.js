@@ -165,6 +165,7 @@
         { href: '/webinars',               label: 'Free webinars' },
         { href: '/ai-readiness-checklist', label: 'AI readiness checklist' },
         { href: '/ai-policy-template',     label: 'AI policy template' },
+        { href: '/nd-training-grant',      label: 'ND training grant' },
         { href: '/free-tools',             label: 'All free tools' }
       ]},
       { title: 'Company', accent: '#8fb3f7', tint: '#a8c2f2', links: [

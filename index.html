@@ -64,6 +64,48 @@
     </div>
   </section>
 
+  <!-- ─────────────── AI TRAINING ROI TEASER ─────────────── -->
+  <section id="roi" style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 0">
+    <div style="border: 1px solid rgba(124,92,255,0.45); border-radius: 18px; padding: 30px 30px 26px; background: linear-gradient(135deg, rgba(124,92,255,0.14), rgba(68,224,164,0.06)), #0d0d20">
+      <div style="display: flex; flex-wrap: wrap; gap: 26px 40px; align-items: flex-end; justify-content: space-between">
+        <div style="flex: 1 1 340px; min-width: 0">
+          <h2 style="margin: 0 0 8px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #ffffff">What is untrained AI costing your team?</h2>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.55; color: #a8a8c0">Enter your seat count and price. We compare trained and untrained teams using published BCG and Microsoft benchmarks.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <label style="font-size: 13.5px; font-weight: 600; color: #c2c2d6">AI seats<br><input id="roiSeats" type="number" min="1" value="50" style="margin-top: 6px; width: 130px; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: #f5f5fa; font: inherit; font-size: 16px"></label>
+          <label style="font-size: 13.5px; font-weight: 600; color: #c2c2d6">$ per seat / month<br><input id="roiPrice" type="number" min="0" value="30" style="margin-top: 6px; width: 150px; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: #f5f5fa; font: inherit; font-size: 16px"></label>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; margin-top: 24px">
+        <div style="border-radius: 12px; padding: 16px; background: rgba(255,107,138,0.10); border: 1px solid rgba(255,107,138,0.35)"><div id="roiU" style="font-size: 28px; font-weight: 800; color: #ff6b8a">$0</div><div style="font-size: 13.5px; color: #c2c2d6">Time saved per year, no training</div></div>
+        <div style="border-radius: 12px; padding: 16px; background: rgba(68,224,164,0.10); border: 1px solid rgba(68,224,164,0.35)"><div id="roiT" style="font-size: 28px; font-weight: 800; color: #44e0a4">$0</div><div style="font-size: 13.5px; color: #c2c2d6">Time saved per year, trained</div></div>
+        <div style="border-radius: 12px; padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12)"><div id="roiP" style="font-size: 28px; font-weight: 800; color: #ffffff">0 mo</div><div style="font-size: 13.5px; color: #c2c2d6">Training pays for itself in</div></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 20px">
+        <a href="/ai-training-roi-calculator" style="background: linear-gradient(135deg,#7c5cff,#5b8def); color: #ffffff; text-decoration: none; font-size: 15.5px; font-weight: 600; padding: 13px 24px; border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Open the full calculator &rarr;</a>
+        <span style="font-size: 13px; color: #8a8aa8">Assumes $40/hour staff cost and a $695 training fee per person. Change everything in the full calculator.</span>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function () {
+    var s = document.getElementById('roiSeats'), p = document.getElementById('roiPrice');
+    function f(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    function run() {
+      var seats = Math.max(1, +s.value || 0), price = Math.max(0, +p.value || 0), rate = 40, fee = 695, days = 240;
+      var uAct = seats * 0.67, tAct = seats * 0.79;
+      var u = uAct * 14 / 60 * days * rate, t = tAct * 30 / 60 * days * rate;
+      var gain = (t - u) + (tAct - uAct) * price * 12, cost = seats * fee;
+      document.getElementById('roiU').textContent = f(u);
+      document.getElementById('roiT').textContent = f(t);
+      var pay = gain > 0 ? cost / (gain / 12) : 0;
+      document.getElementById('roiP').textContent = gain > 0 ? (pay < 1 ? 'Under 1 mo' : pay.toFixed(1) + ' mo') : 'n/a';
+    }
+    s.addEventListener('input', run); p.addEventListener('input', run); run();
+  })();
+  </script>
+
   <!-- ─────────────── CLIENT REFERENCE ─────────────── -->
   <section style="max-width: 1180px; margin: 0 auto; padding: 64px 32px 0">
     <figure style="margin: 0; border-left: 3px solid #44e0a4; padding: 6px 0 6px 26px; max-width: 860px">

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Training ROI Calculator: Trained vs Untrained Teams — LearningGPT</title>
+<meta name="description" content="Free calculator: compare what your AI licenses deliver with and without training. See time saved, wasted seats, the cost of training your team and how fast it pays back, using published BCG and Microsoft benchmarks.">
+<link rel="canonical" href="https://learninggpt.ai/ai-training-roi-calculator" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<script src="/site-nav.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a1a;--bg-soft:#14142b;--surface:#1a1a3a;--line:#2a2a4a;--text:#f5f5fa;--dim:#a8a8c0;--mute:#8a8aa8;--brand:#7c5cff;--accent:#44e0a4;--warn:#ffb547;--danger:#ff6b8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.draft{background:var(--warn);color:#1a1a1a;text-align:center;font-size:13px;font-weight:600;padding:6px}
+header,main,footer>div{max-width:1100px;margin:0 auto;padding-inline:20px}
+header{padding-block:22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:20px;color:var(--text);text-decoration:none}.logo span{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.card{background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;padding:22px}
+.small{font-size:13.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<main>
+<style>
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:6px 0 12px}
+.lead{color:var(--dim);font-size:18px;max-width:760px;margin:0 0 26px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px 18px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+label small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+input{width:100%;background:var(--surface);border:1px solid #33335a;border-radius:10px;color:var(--text);font:inherit;font-size:16px;padding:10px 12px;min-height:44px}
+input:focus{outline:2px solid var(--brand);border-color:transparent}
+</style>
+<h1>What is untrained AI costing your team?</h1>
+<p class="lead">Most companies buy AI licenses and skip the training. Compare what the same licenses deliver with and without it, using published benchmarks from BCG and Microsoft, then see what training costs and how fast it pays for itself.</p>
+
+<section class="card" aria-label="Your numbers">
+  <div class="inputs">
+    <div><label for="seats">AI seats you pay for<small>Copilot, ChatGPT, Claude or Gemini</small></label><input id="seats" type="number" min="1" value="50"></div>
+    <div><label for="price">Price per seat per month ($)<small>From your invoice</small></label><input id="price" type="number" min="0" step="0.01" value="30"></div>
+    <div><label for="rate">Loaded hourly staff cost ($)<small>Pay plus benefits</small></label><input id="rate" type="number" min="0" value="40"></div>
+    <div><label for="fee">Training fee per person ($)<small>Typical one-day course: $495–$895</small></label><input id="fee" type="number" min="0" value="695"></div>
+  </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
+.side h2{margin:0 0 2px;font-size:20px}
+.side.t{border-color:rgba(68,224,164,.55);background:linear-gradient(160deg,rgba(68,224,164,.10),transparent 55%),var(--bg-soft)}
+.side.u{border-color:rgba(255,107,138,.45)}
+.tag{font-size:13px;color:var(--mute);margin:0 0 14px}
+.big{font-size:40px;font-weight:800;line-height:1.1;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.u .big{color:var(--danger)}.t .big{color:var(--accent)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #26264a;font-size:15px}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--surface);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;width:0;transition:width .3s}
+.u .bar i{background:var(--danger)}.t .bar i{background:var(--accent)}
+</style>
+<section class="vs" aria-live="polite">
+  <div class="card side u">
+    <h2>Without training</h2>
+    <p class="tag">Licenses handed out, people figure it out alone</p>
+    <div class="small">Value of time saved per year</div>
+    <div class="big" id="uVal">$0</div>
+    <div class="bar"><i id="uBar"></i></div>
+    <div class="row"><span>Staff using AI regularly</span><b id="uPct">0%</b></div>
+    <div class="row"><span>Active users</span><b id="uAct">0</b></div>
+    <div class="row"><span>Time saved per active user</span><b id="uMin">0 min/day</b></div>
+    <div class="row"><span>Hours saved per year</span><b id="uHrs">0</b></div>
+    <div class="row"><span>Spent on idle seats per year</span><b id="uIdle">$0</b></div>
+  </div>
+  <div class="card side t">
+    <h2>With training</h2>
+    <p class="tag">Hands-on training on people's real work</p>
+    <div class="small">Value of time saved per year</div>
+    <div class="big" id="tVal">$0</div>
+    <div class="bar"><i id="tBar"></i></div>
+    <div class="row"><span>Staff using AI regularly</span><b id="tPct">0%</b></div>
+    <div class="row"><span>Active users</span><b id="tAct">0</b></div>
+    <div class="row"><span>Time saved per active user</span><b id="tMin">0 min/day</b></div>
+    <div class="row"><span>Hours saved per year</span><b id="tHrs">0</b></div>
+    <div class="row"><span>Spent on idle seats per year</span><b id="tIdle">$0</b></div>
+  </div>
+</section>
+
+<style>
+.cost{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.stat{background:var(--surface);border-radius:12px;padding:16px}
+.stat .n{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.stat .l{font-size:13.5px;color:var(--dim)}
+.stat.hi{background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(68,224,164,.18))}
+.verdict{margin:16px 0 0;font-size:16px;color:var(--dim)}
+.verdict b{color:var(--text)}
+</style>
+<section class="card" style="margin-top:22px" aria-live="polite">
+  <h2 style="margin:0 0 4px;font-size:20px">What training costs, and what it returns</h2>
+  <p class="small" style="margin:0">Based on the training fee per person. BCG found 5+ hours of hands-on training is what drives regular use.</p>
+  <div class="cost">
+    <div class="stat"><div class="n" id="cPer">$0</div><div class="l">Training cost per person</div></div>
+    <div class="stat"><div class="n" id="cTot">$0</div><div class="l">Training cost for your team</div></div>
+    <div class="stat"><div class="n" id="cGain">$0</div><div class="l">Extra value per year with training</div></div>
+    <div class="stat hi"><div class="n" id="cPay">0 mo</div><div class="l">Payback period</div></div>
+  </div>
+  <p class="verdict" id="verdict"></p>
+</section>
+
+<style>
+details{margin-top:22px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:10px}
+</style>
+<details class="card">
+  <summary>Benchmarks used (you can change them)</summary>
+  <div class="bench">
+    <div><label for="uRate">Regular users without training (%)<small>BCG 2025: 67% with under 5 hours</small></label><input id="uRate" type="number" min="0" max="100" value="67"></div>
+    <div><label for="tRate">Regular users with training (%)<small>BCG 2025: 79% with 5+ hours</small></label><input id="tRate" type="number" min="0" max="100" value="79"></div>
+    <div><label for="uSave">Minutes saved per day, untrained<small>Microsoft: average user 14 min</small></label><input id="uSave" type="number" min="0" value="14"></div>
+    <div><label for="tSave">Minutes saved per day, trained<small>Microsoft: most efficient users 30 min</small></label><input id="tSave" type="number" min="0" value="30"></div>
+  </div>
+  <p class="small">Based on 240 working days a year. The trained time saving uses Microsoft's figure for its most efficient users, the level good training aims for; no study isolates training as the only cause.</p>
+</details>
+
+<style>
+.gate .form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.gate .form input{flex:1 1 220px}
+#report{display:none;margin-top:18px}
+#report li{margin:9px 0}
+</style>
+<section class="card gate" style="margin-top:22px">
+  <h2 style="margin:0 0 4px;font-size:20px">Get your 30-day AI adoption plan</h2>
+  <p class="small" style="margin:0">A step-by-step plan for your numbers: who to train first, which seats to reassign and how to measure it. We'll email you a copy.</p>
+  <form id="lead" class="form">
+    <input id="email" type="email" required placeholder="Work email" autocomplete="email">
+    <input id="org" type="text" placeholder="Organization (optional)" autocomplete="organization">
+    <button class="btn" type="submit">Show my plan</button>
+  </form>
+  <div id="report">
+    <ol id="steps"></ol>
+    <p><a class="btn" href="https://outlook.office.com/bookwithme/user/80f644fba7b04a1cbdfb8d665cc462d4@learninggpt.ai?anonymous">Book a free 15-minute call</a></p>
+  </div>
+</section>
+
+<style>
+.src{margin-top:26px;font-size:13.5px;color:var(--mute)}
+.src li{margin:4px 0}
+</style>
+<section class="src">
+  <b style="color:var(--dim)">Sources</b>
+  <ul>
+    <li><a href="https://unleash.ai/artificial-intelligence/analysis/bcgs-ai-at-work-2025-report-four-takeaways-for-hr-leaders">BCG AI at Work 2025</a>: 79% of employees with 5+ hours of training are regular AI users vs 67% with less.</li>
+    <li><a href="https://microsoft.com/en-us/worklab/ai-data-drop-the-11-by-11-tipping-point">Microsoft WorkLab</a>: the average Copilot user saves 14 minutes a day; the most efficient save 30.</li>
+    <li><a href="https://www.sfailabs.com/guides/microsoft-learn-ai-paths-vs-instructor-led-copilot-training">SFAI Labs</a>: resellers quote a one-day Copilot course at $495–$895 per person.</li>
+  </ul>
+  <p>LearningGPT is independent and sells no AI licenses. This is a model to think with, not a promise.</p>
+</section>
+</main>
+<footer style="border-top:1px solid #20203f;margin-top:30px"><div class="small" style="padding-block:22px;text-align:center">© 2026 Allen Ventures LLC · Independent. Not affiliated with Microsoft, OpenAI, Anthropic or Google.</div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const num = id => Math.max(0, +$(id).value || 0);
+  const money = n => (n < 0 ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US');
+  const DAYS = 240;
+  let last = {};
+  function calc() {
+    const seats = Math.max(1, num('seats')), price = num('price'), rate = num('rate');
+    const fee = num('fee');
+    const side = (pct, mins) => {
+      const p = Math.min(100, pct) / 100, act = seats * p;
+      const hrs = act * mins / 60 * DAYS;
+      return { p, act, mins, hrs, val: hrs * rate, idle: (seats - act) * price * 12 };
+    };
+    const u = side(num('uRate'), num('uSave')), t = side(num('tRate'), num('tSave'));
+    const max = Math.max(u.val, t.val, 1);
+    for (const [k, s] of [['u', u], ['t', t]]) {
+      $(k + 'Val').textContent = money(s.val);
+      $(k + 'Bar').style.width = (s.val / max * 100).toFixed(1) + '%';
+      $(k + 'Pct').textContent = Math.round(s.p * 100) + '%';
+      $(k + 'Act').textContent = Math.round(s.act).toLocaleString('en-US') + ' of ' + seats.toLocaleString('en-US');
+      $(k + 'Min').textContent = s.mins + ' min/day';
+      $(k + 'Hrs').textContent = Math.round(s.hrs).toLocaleString('en-US');
+      $(k + 'Idle').textContent = money(s.idle);
+    }
+    const per = fee, tot = per * seats;
+    const gain = (t.val - u.val) + (u.idle - t.idle);
+    const payback = gain > 0 ? tot / (gain / 12) : Infinity;
+    $('cPer').textContent = money(per);
+    $('cTot').textContent = money(tot);
+    $('cGain').textContent = money(gain);
+    $('cPay').textContent = isFinite(payback) ? (payback < 1 ? 'Under 1 mo' : payback.toFixed(1) + ' mo') : 'n/a';
+    const net = gain - tot;
+    $('verdict').innerHTML = gain > 0
+      ? `Training your ${seats} people costs <b>${money(tot)}</b> once and adds about <b>${money(gain)}</b> a year in time saved and fewer idle seats. First-year return after training: <b>${money(net)}</b>${tot > 0 ? ` (${(gain / tot).toFixed(1)}× the cost)` : ''}.`
+      : 'With these benchmarks, training does not add value. Check the numbers in "Benchmarks used".';
+    last = { seats, u, t, price };
+  }
+  function plan() {
+    const p = last, idleU = Math.round(p.seats - p.u.act), s = [];
+    s.push(`<b>Week 1: pull the list.</b> Export your AI tool's usage report. Expect roughly ${idleU} of your ${p.seats} seats to show little or no use.`);
+    s.push('<b>Week 1: set the rules.</b> Share a one-page AI use policy: approved tools, what never goes in, and checking the output.');
+    s.push('<b>Week 2: train by role.</b> Give every seat holder at least 5 hours of hands-on training on their own daily work.');
+    s.push(`<b>Week 2: reassign.</b> Move seats nobody wants to people who asked for one. Each seat moved saves ${money(p.price * 12)} a year from going to waste.`);
+    s.push('<b>Week 3: one routine each.</b> Have everyone set up one repeatable AI routine, such as a Monday inbox summary.');
+    s.push('<b>Week 4: measure.</b> Re-run the usage report. The goal is 80% or more of seats in regular use.');
+    $('steps').innerHTML = s.map(x => '<li>' + x + '</li>').join('');
+  }
+  document.querySelectorAll('input[type=number]').forEach(e => e.addEventListener('input', calc));
+  calc();
+  $('lead').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('email').value.trim(); if (!email) return;
+    if (location.hostname.endsWith('learninggpt.ai')) {
+      try { await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, source: 'ai-training-roi-calculator' }) }); } catch (_) {}
+    }
+    plan(); $('report').style.display = 'block';
+  });
+}
+</script>
+</body>
+</html>
